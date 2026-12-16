@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fenexan.anix'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.fenexan.anix'
+        minSdk 29
+        targetSdk 34
+        versionCode 13
+        versionName '1.3-alpha'
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
