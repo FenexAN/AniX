@@ -1,6 +1,6 @@
 # AniX – Android app (APK)
 
-`app/src/main/assets/` holds the web app (index.html + images/) - the same code that is developed with Claude.
+`app/src/main/assets/index.html` is the web app (pictures are embedded in it) - the same code that is developed with Claude.
 The Java code only shows it in a WebView and lets the Download button save wallpapers to Pictures/AniX.
 
 ## Get the APK without installing anything (GitHub does the build)

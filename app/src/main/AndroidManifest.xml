@@ -4,6 +4,10 @@
     <!-- Internet is only used to load the Google Fonts of the page -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Photo / gallery access (the app asks for it when you tap Download) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
