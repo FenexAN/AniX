@@ -20,4 +20,4 @@ Open this folder in Android Studio and choose Build > Build APK(s).
 Ask Claude for the new web files, replace `app/src/main/assets/index.html` and `app/src/main/assets/images/`,
 upload to GitHub, and the new APK is built again. Bump `versionCode` in `app/build.gradle` for each release.
 
-Requires Android 10 or newer. The APK is signed with a debug key, which is fine for sharing and testing.
+Requires Android 10 or newer. Picking images for the AniX Editor opens the phone gallery (no storage permission needed). The APK is signed with a debug key, which is fine for sharing and testing.

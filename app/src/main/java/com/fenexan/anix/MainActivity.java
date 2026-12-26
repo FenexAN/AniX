@@ -3,7 +3,9 @@ package com.fenexan.anix;
 import android.Manifest;
 import android.app.Activity;
 import android.content.ContentResolver;
+import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
@@ -13,6 +15,8 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -47,6 +51,8 @@ public class MainActivity extends Activity {
       + "window.claude={use:function(n){return Promise.resolve(n==='downloads'?dl:null);}};})();";
 
     private WebView web;
+    private static final int REQ_FILE = 42;
+    private ValueCallback<Uri[]> fileCb;   // waiting for the gallery picker (AniX Editor)
 
     // the save request that is waiting for the permission answer
     private String pId, pName, pMime;
@@ -92,12 +98,38 @@ public class MainActivity extends Activity {
             }
         });
 
+        // lets <input type="file"> (AniX Editor "+") open the phone's gallery
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                try {
+                    startActivityForResult(params.createIntent(), REQ_FILE);
+                } catch (ActivityNotFoundException e) {
+                    fileCb = null;
+                    toast("No gallery app found");
+                    return false;
+                }
+                return true;
+            }
+        });
+
         web.loadUrl(ORIGIN + "/assets/index.html");
     }
 
     @Override
     public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == REQ_FILE && fileCb != null) {
+            fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
+            fileCb = null;
+        }
     }
 
     private void report(final String id, final String status) {
